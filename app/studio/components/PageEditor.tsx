@@ -6,6 +6,7 @@ import {
   Check,
   Download,
   Eraser,
+  ExternalLink,
   Eye,
   EyeOff,
   Layers,
@@ -34,6 +35,7 @@ import {
   type PolygonPoint,
 } from '@/lib/kai/schema';
 import { renderPrintablePageToPngBase64 } from '@/lib/export/buildPrintBundle';
+import { exportImageAndOpenCanva, renderCanvaB4SheetPng } from '@/lib/print/canvaBridge';
 import { PRINT_PRESET_LIST, getPrintPreset, type TrimFormatId } from '@/lib/print/presets';
 import { FukidashiLayer } from '@/components/studio/FukidashiLayer';
 import { KakimojiLayer } from '@/components/studio/KakimojiLayer';
@@ -782,6 +784,29 @@ export const PageEditor: React.FC<{
     }
   };
 
+  const handleOpenPageInCanvaB4 = async () => {
+    if (!page || downloadingPng) return;
+    setDownloadingPng(true);
+    try {
+      const b4Preset = getPrintPreset('b4_canva_pro');
+      const rawBase64 = await renderPrintablePageToPngBase64(page, b4Preset);
+      const sourceUrl = rawBase64
+        ? `data:image/png;base64,${rawBase64}`
+        : toDataImageSrc(page.base64 || page.komas?.find((k) => k.inkRenderUrl)?.inkRenderUrl || '');
+      const b4DataUrl = sourceUrl
+        ? await renderCanvaB4SheetPng(sourceUrl, `${project.name || 'MANGAI'} P${safeIndex + 1}`)
+        : undefined;
+      const baseName = (project.name || 'manga').trim().replace(/\s+/g, '_');
+      exportImageAndOpenCanva({
+        dataUrl: b4DataUrl,
+        filename: `${baseName}_pagina_${String(safeIndex + 1).padStart(3, '0')}_CANVA_B4_2150x3035.png`,
+        template: 'b4Manuscript',
+      });
+    } finally {
+      setDownloadingPng(false);
+    }
+  };
+
   const anyKomaBusy = komas.some((k) => Boolean(komaLoading[k.id]) || refiningKomaId === k.id);
   const isSelectedRefining = Boolean(
     selectedKoma && (refiningKomaId === selectedKoma.id || komaLoading[selectedKoma.id]),
@@ -901,15 +926,27 @@ export const PageEditor: React.FC<{
           </div>
 
           {page && (
-            <button
-              type="button"
-              onClick={() => onToggleLayer(page.id, 'L6_guides')}
-              className={`gf-guides-btn ${vis.L6_guides ? 'is-active' : ''}`}
-              title="Mostrar u ocultar guías de corte, área segura Naiwaku y lomo"
-            >
-              <LayoutGrid size={13} strokeWidth={2} className="gf-icon-shrink" />
-              <span>{vis.L6_guides ? 'Guías KDP' : 'Guías OFF'}</span>
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={handleOpenPageInCanvaB4}
+                disabled={downloadingPng}
+                className="gf-canva-b4-btn"
+                title="Exportar esta lámina a 2150×3035 px y abrir tu plantilla B4 Pro en Canva"
+              >
+                <ExternalLink size={12} strokeWidth={2} className="gf-icon-shrink" />
+                <span>Canva B4 ↗</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onToggleLayer(page.id, 'L6_guides')}
+                className={`gf-guides-btn ${vis.L6_guides ? 'is-active' : ''}`}
+                title="Mostrar u ocultar guías de corte, área segura Naiwaku y lomo"
+              >
+                <LayoutGrid size={13} strokeWidth={2} className="gf-icon-shrink" />
+                <span>{vis.L6_guides ? 'Guías KDP' : 'Guías OFF'}</span>
+              </button>
+            </>
           )}
         </div>
       </div>

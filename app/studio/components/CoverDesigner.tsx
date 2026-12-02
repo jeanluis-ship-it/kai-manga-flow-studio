@@ -7,6 +7,7 @@ import {
   BookOpen,
   CheckCircle2,
   Download,
+  ExternalLink,
   Eye,
   EyeOff,
   Layers,
@@ -21,6 +22,7 @@ import {
   extractIsbnDigits,
   formatIsbn13,
 } from '@/lib/print/ean13';
+import { exportImageAndOpenCanva } from '@/lib/print/canvaBridge';
 import {
   PRINT_PRESET_LIST,
   getPrintPreset,
@@ -271,121 +273,110 @@ export const CoverDesigner = forwardRef<
 
   const spineWidthPx = Math.min(54, Math.max(30, Math.round(project.cover.spineWidthInches * 92)));
 
-  const handleExportCover = useCallback(async () => {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    setExporting(true);
-    try {
-      const canvasWidth = 2400;
-      const canvasHeight = 1520;
-      const spinePx = Math.min(180, Math.max(64, Math.round(project.cover.spineWidthInches * 240)));
-      const panelWidth = Math.floor((canvasWidth - spinePx) / 2);
+  const buildCoverPngDataUrl = useCallback(async (): Promise<string | null> => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return null;
+    const canvasWidth = 2400;
+    const canvasHeight = 1520;
+    const spinePx = Math.min(180, Math.max(64, Math.round(project.cover.spineWidthInches * 240)));
+    const panelWidth = Math.floor((canvasWidth - spinePx) / 2);
 
-      const canvas = document.createElement('canvas');
-      canvas.width = canvasWidth;
-      canvas.height = canvasHeight;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvasWidth;
+    canvas.height = canvasHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
 
-      // Base sheet background (no cyan guides included in export)
-      ctx.fillStyle = project.paperType === 'cream' ? '#FAF5E8' : '#FAF8F5';
-      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+    // Base sheet background (no cyan guides included in export)
+    ctx.fillStyle = project.paperType === 'cream' ? '#FAF5E8' : '#FAF8F5';
+    ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-      const [wrapImg, frontImg, backImg] = await Promise.all([
-        loadCanvasImage(wrapSrc),
-        loadCanvasImage(frontSrc),
-        loadCanvasImage(backSrc),
-      ]);
+    const [wrapImg, frontImg, backImg] = await Promise.all([
+      loadCanvasImage(wrapSrc),
+      loadCanvasImage(frontSrc),
+      loadCanvasImage(backSrc),
+    ]);
 
-      if (wrapImg && !hasIndependentSplit) {
-        drawCoverImageFit(ctx, wrapImg, 0, 0, canvasWidth, canvasHeight);
-      } else {
-        if (backImg) {
-          drawCoverImageFit(ctx, backImg, 0, 0, panelWidth, canvasHeight);
-        }
-        if (frontImg) {
-          drawCoverImageFit(ctx, frontImg, panelWidth + spinePx, 0, panelWidth, canvasHeight);
-        }
+    if (wrapImg && !hasIndependentSplit) {
+      drawCoverImageFit(ctx, wrapImg, 0, 0, canvasWidth, canvasHeight);
+    } else {
+      if (backImg) {
+        drawCoverImageFit(ctx, backImg, 0, 0, panelWidth, canvasHeight);
       }
-
-      // Center Spine Band + Rotated Spine Title
-      ctx.save();
-      ctx.fillStyle = 'rgba(17, 17, 17, 0.72)';
-      ctx.fillRect(panelWidth, 0, spinePx, canvasHeight);
-      ctx.translate(panelWidth + spinePx / 2, canvasHeight / 2);
-      ctx.rotate(Math.PI / 2);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 28px "Inter", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`${spineTitle.toUpperCase()} · ${authorLabel.toUpperCase()}`, 0, 0);
-      ctx.restore();
-
-      // Back Cover Synopsis Card (Left panel)
-      if (backSynopsis) {
-        ctx.save();
-        const boxX = 96;
-        const boxY = 260;
-        const boxW = panelWidth - 192;
-        const boxH = 420;
-        ctx.fillStyle = 'rgba(17, 17, 17, 0.76)';
-        ctx.fillRect(boxX, boxY, boxW, boxH);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(boxX, boxY, boxW, boxH);
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '500 28px "Inter", sans-serif';
-        const lines = wrapLines(ctx, backSynopsis, boxW - 64);
-        lines.forEach((line, idx) => {
-          ctx.fillText(line, boxX + 32, boxY + 68 + idx * 44);
-        });
-        ctx.font = '700 20px "JetBrains Mono", monospace';
-        ctx.fillStyle = 'rgba(255,255,255,0.85)';
-        ctx.fillText(authorLabel.toUpperCase(), boxX + 32, boxY + boxH - 36);
-        ctx.restore();
+      if (frontImg) {
+        drawCoverImageFit(ctx, frontImg, panelWidth + spinePx, 0, panelWidth, canvasHeight);
       }
-
-      // Back Cover EAN-13 Barcode (Bottom-right of Back Cover)
-      if (includeIsbn) {
-        drawEan13OnCanvas(
-          ctx,
-          project.cover.isbn || '978-9945-0000-0-0',
-          panelWidth - 410,
-          canvasHeight - 235,
-          340,
-          170,
-        );
-      }
-
-      // Front Cover Title + Author Bar (Right panel)
-      ctx.save();
-      const frontX = panelWidth + spinePx + 64;
-      const frontW = panelWidth - 128;
-      const grad = ctx.createLinearGradient(0, canvasHeight - 320, 0, canvasHeight - 40);
-      grad.addColorStop(0, 'rgba(17,17,17,0)');
-      grad.addColorStop(1, 'rgba(17,17,17,0.86)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(frontX, canvasHeight - 300, frontW, 240);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.textAlign = 'right';
-      ctx.font = '800 54px "Inter", sans-serif';
-      ctx.fillText(titleLabel, frontX + frontW - 28, canvasHeight - 132);
-      ctx.font = '700 24px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.fillText(authorLabel.toUpperCase(), frontX + frontW - 28, canvasHeight - 84);
-      ctx.restore();
-
-      const pngUrl = canvas.toDataURL('image/png');
-      const link = document.createElement('a');
-      link.href = pngUrl;
-      link.download = `cover_${slugifyFilename(project.name)}.png`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    } finally {
-      setExporting(false);
     }
+
+    // Center Spine Band + Rotated Spine Title
+    ctx.save();
+    ctx.fillStyle = 'rgba(17, 17, 17, 0.72)';
+    ctx.fillRect(panelWidth, 0, spinePx, canvasHeight);
+    ctx.translate(panelWidth + spinePx / 2, canvasHeight / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 28px "Inter", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`${spineTitle.toUpperCase()} · ${authorLabel.toUpperCase()}`, 0, 0);
+    ctx.restore();
+
+    // Back Cover Synopsis Card (Left panel)
+    if (backSynopsis) {
+      ctx.save();
+      const boxX = 96;
+      const boxY = 260;
+      const boxW = panelWidth - 192;
+      const boxH = 420;
+      ctx.fillStyle = 'rgba(17, 17, 17, 0.76)';
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '500 28px "Inter", sans-serif';
+      const lines = wrapLines(ctx, backSynopsis, boxW - 64);
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, boxX + 32, boxY + 68 + idx * 44);
+      });
+      ctx.font = '700 20px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillText(authorLabel.toUpperCase(), boxX + 32, boxY + boxH - 36);
+      ctx.restore();
+    }
+
+    // Back Cover EAN-13 Barcode (Bottom-right of Back Cover)
+    if (includeIsbn) {
+      drawEan13OnCanvas(
+        ctx,
+        project.cover.isbn || '978-9945-0000-0-0',
+        panelWidth - 410,
+        canvasHeight - 235,
+        340,
+        170,
+      );
+    }
+
+    // Front Cover Title + Author Bar (Right panel)
+    ctx.save();
+    const frontX = panelWidth + spinePx + 64;
+    const frontW = panelWidth - 128;
+    const grad = ctx.createLinearGradient(0, canvasHeight - 320, 0, canvasHeight - 40);
+    grad.addColorStop(0, 'rgba(17,17,17,0)');
+    grad.addColorStop(1, 'rgba(17,17,17,0.86)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(frontX, canvasHeight - 300, frontW, 240);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'right';
+    ctx.font = '800 54px "Inter", sans-serif';
+    ctx.fillText(titleLabel, frontX + frontW - 28, canvasHeight - 132);
+    ctx.font = '700 24px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillText(authorLabel.toUpperCase(), frontX + frontW - 28, canvasHeight - 84);
+    ctx.restore();
+
+    return canvas.toDataURL('image/png');
   }, [
     authorLabel,
     backSrc,
@@ -395,12 +386,42 @@ export const CoverDesigner = forwardRef<
     includeIsbn,
     project.cover.isbn,
     project.cover.spineWidthInches,
-    project.name,
     project.paperType,
     spineTitle,
     titleLabel,
     wrapSrc,
   ]);
+
+  const handleExportCover = useCallback(async () => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    setExporting(true);
+    try {
+      const pngUrl = await buildCoverPngDataUrl();
+      if (!pngUrl) return;
+      const link = document.createElement('a');
+      link.href = pngUrl;
+      link.download = `cover_${slugifyFilename(project.name)}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } finally {
+      setExporting(false);
+    }
+  }, [buildCoverPngDataUrl, project.name]);
+
+  const handleExportAndOpenCanva = useCallback(async () => {
+    setExporting(true);
+    try {
+      const pngUrl = await buildCoverPngDataUrl();
+      exportImageAndOpenCanva({
+        dataUrl: pngUrl ?? undefined,
+        filename: `cover_${slugifyFilename(project.name)}.png`,
+        template: preset.id === 'b4_canva_pro' ? 'b4Manuscript' : 'tankobonWrap',
+      });
+    } finally {
+      setExporting(false);
+    }
+  }, [buildCoverPngDataUrl, preset.id, project.name]);
 
   useImperativeHandle(
     ref,
@@ -980,6 +1001,16 @@ export const CoverDesigner = forwardRef<
           >
             <Download size={16} strokeWidth={2} className="gf-icon-shrink" />
             <span>{exporting ? 'Exportando PNG...' : 'Exportar Cubierta PNG'}</span>
+          </button>
+
+          <button
+            type="button"
+            className="gf-cd-canva-btn"
+            onClick={handleExportAndOpenCanva}
+            disabled={exporting}
+          >
+            <ExternalLink size={14} strokeWidth={2} className="gf-icon-shrink" />
+            <span>Exportar + Abrir Plantilla en Canva</span>
           </button>
 
           <div className="gf-cd-spec-box">

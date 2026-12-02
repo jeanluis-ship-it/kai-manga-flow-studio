@@ -824,14 +824,13 @@ function populatePageSide(prefix, pageData, pageNumber, book) {
   if (volEl) volEl.textContent = book.volume;
   if (imgEl) {
     const inside = imgEl.parentElement;
-    const story = book.spreads[Math.floor((pageNumber - 1) / 2) - 1];
-    inside.classList.toggle('story-half', Boolean(story));
-    inside.classList.toggle('story-right', pageNumber % 2 === 0);
-    if (story) inside.style.setProperty('--panorama', `url("${story.left.image}")`);
-    else inside.style.removeProperty('--panorama');
+    if (inside) {
+      inside.classList.remove('story-half', 'story-right');
+      inside.style.removeProperty('--panorama');
+    }
     imgEl.src = pageData.image;
     imgEl.alt = prefix.startsWith('leaf') ? '' : `${pageData.title} — ${book.title}`;
-    imgEl.style.objectPosition = 'center center';
+    imgEl.style.objectPosition = pageData.image === book.coverArt ? 'center 24%' : 'center center';
   }
   if (titleEl) titleEl.textContent = pageData.title;
   if (textEl) textEl.textContent = pageData.text;
@@ -963,8 +962,8 @@ function renderHeroBookViewer() {
   if (heroBookTitle) heroBookTitle.textContent = book.title;
   if (heroBookSubtitle) {
     heroBookSubtitle.textContent = isBookOpen
-      ? 'Pliego ' + (spreadIndex + 1) + ' de ' + spreads.length + ' — Haz clic en las páginas o salta al siguiente tomo en 3D'
-      : 'Gira la rueda Pinwheel 3D o haz clic en el tomo frontal para abrir sus pliegos con efecto Crease';
+      ? 'Pliego ' + String(spreadIndex + 1).padStart(2, '0') + ' de ' + String(spreads.length).padStart(2, '0') + ' · Haz clic en las páginas o lleva este volumen directo al Estudio.'
+      : 'Escribe con KAI, bloquea el canon Settei y publica en formato Tankōbon B6, Canva B4 o Amazon KDP.';
   }
   if (heroIndex) {
     heroIndex.textContent = isBookOpen
@@ -1003,9 +1002,15 @@ function renderHeroBookViewer() {
   }
 
   const action = $('#openActiveBookBtn');
-  if (isBookOpen && action.parentElement !== dockOpen) dockOpen.append(action);
-  else if (!isBookOpen && action.parentElement !== dockClosed) dockClosed.insertBefore(action, $('#inspectActiveBookBtn'));
-  action.title = isBookOpen ? 'Continuar este tomo en el Studio' : 'Hojear este tomo';
+  if (action) {
+    if (isBookOpen && action.parentElement !== dockOpen) dockOpen.append(action);
+    else if (!isBookOpen && action.parentElement !== dockClosed) dockClosed.insertBefore(action, $('#inspectActiveBookBtn'));
+    action.title = isBookOpen ? 'Continuar este tomo en el Studio' : 'Hojear este tomo';
+    const actionLabel = action.querySelector('.ink-face > span');
+    if (actionLabel) {
+      actionLabel.textContent = isBookOpen ? 'Editar en Estudio' : 'Abrir Tomo';
+    }
+  }
   if (shelf) shelf.hidden = isBookOpen;
   if (openBookEl) openBookEl.hidden = !isBookOpen;
   if (dockClosed) dockClosed.hidden = isBookOpen;
@@ -1636,19 +1641,27 @@ function initSumiStoryFlow() {
 
   const kaiBrushCard = $('#kaiBrushCard');
   const kaiBrushStudioLink = $('#kaiBrushStudioLink');
+  const kaiStageHeadline = $('#kaiStageHeadline');
+  const kaiStageSpecChip = $('#kaiStageSpecChip');
   const finishButtons = $$('#kaiBrushCard .brush-finish-btn[data-finish]');
   const finishClasses = ['finish-gpen', 'finish-tone', 'finish-crimson'];
   const finishStudioMap = {
     gpen: {
       style: 'manga_ink',
+      headline: 'Estado L0 · Boceto Nemu con guías cian no imprimibles',
+      spec: 'L0 NEMU · GUÍA CIAN',
       prompt: `${BOOKS[0].studioPrompt}, pure black and white G-Pen sumi lineart`,
     },
     tone: {
       style: 'manga_ink',
+      headline: 'Estado L1–L2 · Entintado G-Pen y trama semitono tradicional',
+      spec: 'L2 INK · 600 DPI',
       prompt: `${BOOKS[0].studioPrompt}, classic Japanese manga screentone halftone shading`,
     },
     crimson: {
       style: 'cover_art',
+      headline: 'Estado L5 · Pliego finalizado con canon Settei activo',
+      spec: 'L5 SHIAGE · 600 DPI',
       prompt: `${BOOKS[0].studioPrompt}, dramatic crimson sumi ink accent lighting`,
     },
   };
@@ -1666,8 +1679,13 @@ function initSumiStoryFlow() {
         kaiBrushCard.classList.remove(...finishClasses);
         kaiBrushCard.classList.add(finishClass);
       }
-      if (kaiBrushStudioLink && finishStudioMap[finishKey]) {
-        kaiBrushStudioLink.href = buildStudioDeepLink(BOOKS[0], 'kai', finishStudioMap[finishKey]);
+      const meta = finishStudioMap[finishKey];
+      if (meta) {
+        if (kaiBrushStudioLink) {
+          kaiBrushStudioLink.href = buildStudioDeepLink(BOOKS[0], 'kai', meta);
+        }
+        if (kaiStageHeadline) kaiStageHeadline.textContent = meta.headline;
+        if (kaiStageSpecChip) kaiStageSpecChip.textContent = meta.spec;
       }
 
       finishButtons.forEach((item) => {

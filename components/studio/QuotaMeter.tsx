@@ -63,7 +63,7 @@ export const QuotaMeter: React.FC<QuotaMeterProps> = ({
       ? '#E11D48'
       : pagesPct >= 80
       ? '#D97706'
-      : 'var(--genko-kai, var(--gf-ai-accent, #4F46E5))';
+      : 'var(--gf-ai-accent, #c8232c)';
 
   const projectsFillColor =
     usedProjects >= limitProjects
@@ -97,7 +97,7 @@ export const QuotaMeter: React.FC<QuotaMeterProps> = ({
           size={12}
           strokeWidth={2.2}
           className="gf-icon-shrink"
-          style={{ color: 'var(--genko-kai, var(--gf-ai-accent, #4F46E5))' }}
+          style={{ color: 'var(--gf-ai-accent, #c8232c)' }}
         />
         <span>{planCfg.name}</span>
         <span style={{ opacity: 0.45 }}>·</span>
@@ -139,8 +139,8 @@ export const QuotaMeter: React.FC<QuotaMeterProps> = ({
             className="gf-quota-upgrade-link"
             onClick={onOpenUpgrade}
             style={{
-              borderColor: 'var(--genko-kai, var(--gf-ai-accent, #4F46E5))',
-              color: 'var(--genko-kai, var(--gf-ai-accent, #4F46E5))',
+              borderColor: 'var(--gf-ai-accent, #c8232c)',
+              color: 'var(--gf-ai-accent, #c8232c)',
             }}
           >
             <Crown size={11} strokeWidth={2.2} className="gf-icon-shrink" />
@@ -239,8 +239,8 @@ export const QuotaMeter: React.FC<QuotaMeterProps> = ({
               gap: '4px',
               padding: '2px 7px',
               borderRadius: '999px',
-              border: '1px solid var(--genko-kai, var(--gf-ai-accent, #4F46E5))',
-              color: 'var(--genko-kai, var(--gf-ai-accent, #4F46E5))',
+              border: '1px solid var(--gf-ai-accent, #c8232c)',
+              color: 'var(--gf-ai-accent, #c8232c)',
             }}
           >
             <Sparkles size={10} strokeWidth={2.2} className="gf-icon-shrink" />

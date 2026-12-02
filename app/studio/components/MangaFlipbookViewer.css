@@ -78,8 +78,8 @@
 
 .gf-flipbook-nav-btn:hover,
 .gf-flipbook-close-btn:hover {
-  border-color: #4f46e5;
-  color: #4f46e5;
+  border-color: var(--mangai-primary, #c8232c);
+  color: var(--mangai-primary, #c8232c);
 }
 
 .gf-flipbook-counter {
@@ -97,7 +97,7 @@
   align-items: center;
   justify-content: center;
   overflow: visible;
-  background: radial-gradient(circle at 50% 40%, rgba(79, 70, 229, 0.08), transparent 65%);
+  background: radial-gradient(circle at 50% 40%, rgba(20, 19, 22, 0.06), transparent 65%);
 }
 
 .gf-flipbook-book {
@@ -162,8 +162,8 @@
   letter-spacing: 0.1em;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(79, 70, 229, 0.15);
-  color: #4f46e5;
+  background: rgba(200, 35, 44, 0.1);
+  color: #9e1620;
 }
 
 .gf-flip-sheet.is-cover .gf-flip-sheet-badge,

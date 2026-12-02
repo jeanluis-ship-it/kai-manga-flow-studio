@@ -11,10 +11,10 @@
   --tb-hairline-strong: rgba(26, 26, 26, 0.2);
   --tb-primary: var(--mangai-primary, #c8232c);
   --tb-primary-dark: var(--mangai-primary-dark, #a30018);
-  --tb-kai: var(--genko-kai, #4f46e5);
+  --tb-kai: var(--gf-ai-accent, #c8232c);
   --tb-guide: var(--genko-guide, #00aeef);
   --tb-mono: var(--mangai-font-mono, 'JetBrains Mono', monospace);
-  --tb-display: var(--mangai-font-display, 'Epilogue', sans-serif);
+  --tb-display: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
 
   width: 100%;
   max-width: 1240px;
@@ -683,8 +683,8 @@
 .gf-tablet-model-pill {
   padding: 2px 8px;
   border-radius: 5px;
-  background: rgba(79, 70, 229, 0.12);
-  border: 1px solid rgba(79, 70, 229, 0.3);
+  background: rgba(200, 35, 44, 0.09);
+  border: 1px solid rgba(200, 35, 44, 0.3);
   color: var(--tb-kai);
   font-family: var(--tb-mono);
   font-size: 10px;
@@ -693,9 +693,9 @@
 }
 
 .gf-studio-root[data-theme='dark'] .gf-tablet-model-pill {
-  background: #1e1b4b;
-  border-color: #312e81;
-  color: #a5b4fc;
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.34);
+  color: #fda4af;
 }
 
 /* 3 Crisp Vertical Preset Buttons */

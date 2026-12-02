@@ -148,7 +148,7 @@ export const FukidashiLayer: React.FC<FukidashiLayerProps> = ({
           const strokeColor = !insideSafe
             ? '#E11D48'
             : isSelected
-            ? '#4F46E5'
+            ? '#C8232C'
             : '#111111';
           const fillColor =
             dialogue.style === 'narrator'
@@ -319,7 +319,7 @@ export const FukidashiLayer: React.FC<FukidashiLayerProps> = ({
                     height={geom.ry * 2}
                     fill="#111111"
                     fillOpacity="0.92"
-                    stroke={strokeColor === '#111111' ? '#4F46E5' : strokeColor}
+                    stroke={strokeColor === '#111111' ? '#C8232C' : strokeColor}
                     strokeWidth="0.6"
                     vectorEffect="non-scaling-stroke"
                   />
@@ -371,7 +371,7 @@ export const FukidashiLayer: React.FC<FukidashiLayerProps> = ({
                     y1={geom.cy}
                     x2={geom.tailX}
                     y2={geom.tailY}
-                    stroke="#4F46E5"
+                    stroke="#C8232C"
                     strokeWidth="0.3"
                     strokeDasharray="2 2"
                     vectorEffect="non-scaling-stroke"
@@ -381,7 +381,7 @@ export const FukidashiLayer: React.FC<FukidashiLayerProps> = ({
                     cy={geom.tailY}
                     rx="1.5"
                     ry={1.5 / aspectFactor}
-                    fill="#4F46E5"
+                    fill="#C8232C"
                     stroke="#FFFFFF"
                     strokeWidth="0.4"
                     vectorEffect="non-scaling-stroke"

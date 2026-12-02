@@ -254,7 +254,24 @@ export default function LoginPage() {
       </header>
 
       <main className="ml-main">
-        <div className="ml-sheet">
+        <div className="ml-split-frame">
+          <aside className="ml-atelier-plate" aria-label="Mesa editorial Genkō">
+            <div className="ml-atelier-guide" aria-hidden="true" />
+            <div className="ml-atelier-media">
+              <img
+                src="/ui/login-atelier-plate.webp"
+                alt="Mesa editorial de mangaka con papel Genkō, láminas Settei y portada Tankōbon"
+                className="ml-atelier-img"
+              />
+            </div>
+            <div className="ml-atelier-caption">
+              <span className="ml-atelier-kicker">原稿用紙 GENKŌ · MESA DE AUTOR</span>
+              <h2 className="ml-atelier-title">Tu canon, tus viñetas y tu tirada en un solo archivo.</h2>
+              <p className="ml-atelier-meta">B6 TANKŌBON · CANVA B4 · L0–L6</p>
+            </div>
+          </aside>
+
+          <div className="ml-sheet">
           <div className="ml-sheet-guide" aria-hidden="true" />
 
           <div className="ml-brand-head">
@@ -506,6 +523,7 @@ export default function LoginPage() {
               </span>
             </button>
           </form>
+          </div>
         </div>
       </main>
     </div>

@@ -1,6 +1,7 @@
 # MANGAI Agent Rules
 
 - Preservar estética, copy, transiciones y movimientos de `public/landing/`. No reescribir la landing sin una solicitud explícita.
+- Leer y respetar `DESIGN.md` antes de modificar cualquier estilo o componente en `public/landing/`, `app/login/` o `app/studio/`.
 - El código de producto vive en `app/studio`, `lib` y `app/api`. Usar TypeScript estricto.
 - Nunca colocar secretos en archivos `NEXT_PUBLIC_*`, HTML, JavaScript del browser o GitHub.
 - KAI debe guiar al creador en español y conservar la autoría del usuario. No cambiar canon aprobado sin desbloqueo explícito.

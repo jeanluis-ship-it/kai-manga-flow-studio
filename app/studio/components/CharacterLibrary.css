@@ -103,7 +103,7 @@
 
 .gf-roster-wrap .gf-page-title {
   margin: 0;
-  font-family: var(--mangai-font-display, 'Epilogue', 'Inter', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 28px;
   font-weight: 700;
   line-height: 1.15;
@@ -592,7 +592,7 @@
 
 .gf-roster-wrap .gf-char-name {
   margin: 0;
-  font-family: var(--mangai-font-display, 'Epilogue', 'Inter', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -747,7 +747,7 @@
 }
 
 .gf-char-add-title {
-  font-family: var(--mangai-font-display, 'Epilogue', 'Inter', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 15px;
   font-weight: 700;
   color: var(--settei-ink);
@@ -829,7 +829,7 @@
 }
 
 .gf-settei-workspace-drawer .gf-modal-title {
-  font-family: var(--mangai-font-display, 'Epilogue', 'Inter', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.015em;

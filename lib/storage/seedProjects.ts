@@ -12,6 +12,8 @@ import {
   type Project,
 } from '@/app/studio/types';
 
+export const LEGACY_SVG_FALLBACK = '/landing/assets/mangai-art-06.svg';
+
 interface VolumeSeedPreset {
   volumeSlug: string;
   name: string;
@@ -131,9 +133,9 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
       'Bajo la tormenta de Quisqueya, la cacica poeta AnaCaona empuña el guanín sagrado para defender su cacicazgo en tinta sumi y acero.',
     coverPrompt:
       'Taino warrior queen AnaCaona standing defiantly in a moonlit Caribbean rainforest, ceremonial golden guanin medallion, hibiscus flower, dramatic sumi ink and crimson accents',
-    frontArt: '/landing/assets/mangai-art-06.svg',
-    backArt: '/landing/assets/mangai-art-11.svg',
-    wrapArt: '/landing/assets/mangai-art-22.svg',
+    frontArt: '/landing/assets/cover-anacaona.webp',
+    backArt: '/studio/covers/anacaona-back-cover.webp',
+    wrapArt: '/studio/covers/anacaona-full-wrap.webp',
     characters: [
       {
         id: 'anacaona-char-1',
@@ -149,10 +151,10 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
         visualAnchors: ['Flor de cayena en el oído izquierdo', 'Colgante Guanín solar', 'Tatuaje geométrico taíno en hombro'],
         seedLocked: true,
         characterSeed: 'SEED-149201',
-        referenceBase64: '/landing/assets/mangai-art-21.svg',
+        referenceBase64: '/studio/settei/anacaona-turnaround.webp',
         referenceViews: {
-          turnaround: '/landing/assets/mangai-art-21.svg',
-          front: '/landing/assets/mangai-art-06.svg',
+          turnaround: '/studio/settei/anacaona-turnaround.webp',
+          front: '/landing/assets/cover-anacaona.webp',
         },
       },
       {
@@ -167,7 +169,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
         visualAnchors: ['Espirales concéntricas grabadas', 'Brillo metálico entre sombras'],
         seedLocked: true,
         characterSeed: 'SEED-149202',
-        referenceBase64: '/landing/assets/mangai-art-12.svg',
+        referenceBase64: '/studio/settei/anacaona-guanin-prop.webp',
       },
       {
         id: 'anacaona-loc-1',
@@ -181,7 +183,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
         visualAnchors: ['Ceibas gigantes con raíces tabulares', 'Lluvia oblicua en tramas G-Pen'],
         seedLocked: true,
         characterSeed: 'SEED-149203',
-        referenceBase64: '/landing/assets/mangai-art-14.svg',
+        referenceBase64: '/landing/samples/anacaona-vol1/2.webp',
       },
       {
         id: 'anacaona-lore-1',
@@ -195,6 +197,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
         visualAnchors: ['Caligrafía de humo luminoso sobre tinta negra'],
         seedLocked: true,
         characterSeed: 'SEED-149204',
+        referenceBase64: '/landing/samples/anacaona-vol1/5.webp',
       },
     ],
     pages: [
@@ -207,7 +210,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
             cameraAngle: 'Plano General / Establishing',
             taggedHandles: ['@SelvaQuisqueya', '@AnaCaona'],
             actionPrompt: 'Panorámica nocturna de ceibas gigantes bajo lluvia intensa; silueta de @AnaCaona en la cima del barranco.',
-            inkRenderUrl: '/landing/assets/mangai-art-12.svg',
+            inkRenderUrl: '/landing/samples/anacaona-vol1/1.webp',
             dialogues: [
               { speaker: 'Narrador', style: 'narrator', text: 'Esa noche, la lluvia no borró los cantos del batey.' },
             ],
@@ -217,7 +220,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
             cameraAngle: 'Primer Plano Emocional',
             taggedHandles: ['@AnaCaona', '@GuaninSolar'],
             actionPrompt: 'Primer plano de @AnaCaona sosteniendo el @GuaninSolar mientras el viento agita su cabello.',
-            inkRenderUrl: '/landing/assets/mangai-art-19.svg',
+            inkRenderUrl: '/landing/samples/anacaona-vol1/2.webp',
             dialogues: [
               { speaker: '@AnaCaona', style: 'normal', text: 'Mientras el oro recuerde nuestro nombre, Jaragua no caerá.' },
             ],
@@ -226,7 +229,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
             cameraAngle: 'Detalle / Inserto',
             taggedHandles: ['@GuaninSolar', '@JuramentoAreito'],
             actionPrompt: 'Inserto dramático del colgante @GuaninSolar destellando entre gotas de lluvia.',
-            inkRenderUrl: '/landing/assets/mangai-art-14.svg',
+            inkRenderUrl: '/landing/samples/anacaona-vol1/5.webp',
             dialogues: [],
             sfx: 'キラン!',
           },
@@ -234,7 +237,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
             cameraAngle: 'Contrapicado Heroico',
             taggedHandles: ['@AnaCaona'],
             actionPrompt: 'Contrapicado de @AnaCaona avanzando entre la bruma hacia el consejo nocturno.',
-            inkRenderUrl: '/landing/assets/mangai-art-20.svg',
+            inkRenderUrl: '/landing/samples/anacaona-vol1/6.webp',
             dialogues: [
               { speaker: '@AnaCaona', style: 'shout', text: '¡Enciendan las antorchas del areíto!' },
             ],
@@ -260,9 +263,9 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
       'Flotas de vela solar cruzan el archipiélago suspendido entre tormentas eternas rumbo al Ojo Celeste.',
     coverPrompt:
       'Skyship fleet with billowing solar sails carving through towering storm clouds above floating tropical islands, vibrant shonen adventure color cover',
-    frontArt: '/landing/assets/mangai-art-05.svg',
-    backArt: '/landing/assets/mangai-art-22.svg',
-    wrapArt: '/landing/assets/mangai-art-05.svg',
+    frontArt: '/landing/assets/cover-hijos-del-huracan.webp',
+    backArt: '/landing/samples/huracan-vol2/8.webp',
+    wrapArt: '/studio/covers/huracan-full-wrap.webp',
     characters: [
       {
         id: 'huracan-char-1',
@@ -276,10 +279,10 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
         visualAnchors: ['Gafas de bronce en frente', 'Bufanda carmesí al viento', 'Brújula en muñeca derecha'],
         seedLocked: true,
         characterSeed: 'SEED-882201',
-        referenceBase64: '/landing/assets/mangai-art-06.svg',
+        referenceBase64: '/landing/samples/huracan-vol2/4.webp',
         referenceViews: {
-          front: '/landing/assets/mangai-art-06.svg',
-          turnaround: '/landing/assets/mangai-art-21.svg',
+          front: '/landing/samples/huracan-vol2/4.webp',
+          turnaround: '/landing/samples/huracan-vol2/7.webp',
         },
       },
       {
@@ -294,7 +297,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
         visualAnchors: ['Velas hexagonales doradas', 'Timón de latón suspendido'],
         seedLocked: true,
         characterSeed: 'SEED-882202',
-        referenceBase64: '/landing/assets/mangai-art-05.svg',
+        referenceBase64: '/studio/settei/huracan-velero-prop.webp',
       },
       {
         id: 'huracan-loc-1',
@@ -308,7 +311,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
         visualAnchors: ['Cascadas cayendo al vacío', 'Anillo de tormentas en el horizonte'],
         seedLocked: true,
         characterSeed: 'SEED-882203',
-        referenceBase64: '/landing/assets/mangai-art-13.svg',
+        referenceBase64: '/landing/samples/huracan-vol2/3.webp',
       },
     ],
     pages: [
@@ -321,7 +324,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
             cameraAngle: 'Plano General / Establishing',
             taggedHandles: ['@VeleroSolar', '@ArchipielagoTormenta'],
             actionPrompt: 'El @VeleroSolar despliega sus velas doradas entre las islas del @ArchipielagoTormenta.',
-            inkRenderUrl: '/landing/assets/mangai-art-05.svg',
+            inkRenderUrl: '/landing/samples/huracan-vol2/1.webp',
             dialogues: [
               { speaker: 'Narrador', style: 'narrator', text: 'A tres mil metros sobre el mar de nubes, el viento cambia de dueño.' },
             ],
@@ -331,7 +334,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
             cameraAngle: 'Plano Holandés (Acción)',
             taggedHandles: ['@CapitanaAlisio', '@VeleroSolar'],
             actionPrompt: '@CapitanaAlisio salta a la proa con el timón bloqueado mientras un rayo rasga el cielo.',
-            inkRenderUrl: '/landing/assets/mangai-art-20.svg',
+            inkRenderUrl: '/landing/samples/huracan-vol2/2.webp',
             dialogues: [
               { speaker: '@CapitanaAlisio', style: 'shout', text: '¡Desplieguen el foque solar, entramos por la brecha!' },
             ],
@@ -341,14 +344,14 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
             cameraAngle: 'Detalle / Inserto',
             taggedHandles: ['@ArchipielagoTormenta'],
             actionPrompt: 'Carta náutica abierta vibrando con rutas trazadas sobre el huracán.',
-            inkRenderUrl: '/landing/assets/mangai-art-13.svg',
+            inkRenderUrl: '/landing/samples/huracan-vol2/3.webp',
             dialogues: [],
           },
           {
             cameraAngle: 'Primer Plano Emocional',
             taggedHandles: ['@CapitanaAlisio'],
             actionPrompt: 'Rostro decidido de @CapitanaAlisio ajustándose las gafas de vuelo.',
-            inkRenderUrl: '/landing/assets/mangai-art-19.svg',
+            inkRenderUrl: '/landing/samples/huracan-vol2/4.webp',
             dialogues: [
               { speaker: '@CapitanaAlisio', style: 'normal', text: 'Nadie nos dijo que el horizonte fuera tranquilo.' },
             ],
@@ -357,7 +360,7 @@ const VOLUME_PRESETS: Record<string, VolumeSeedPreset> = {
             cameraAngle: 'Doble Página Splash',
             taggedHandles: ['@VeleroSolar'],
             actionPrompt: 'El navío emerge victorioso frente al faro ancestral sobre las nubes.',
-            inkRenderUrl: '/landing/assets/mangai-art-16.svg',
+            inkRenderUrl: '/landing/samples/huracan-vol2/6.webp',
             dialogues: [],
             sfx: 'ドォォン!',
           },
@@ -375,6 +378,7 @@ const DYNAMIC_LANDING_METADATA: Record<
     desc: string;
     art: string;
     coverArt: string;
+    wrapArt: string;
     spreadArt: [string, string, string, string];
     prompt: string;
     heroName: string;
@@ -387,9 +391,15 @@ const DYNAMIC_LANDING_METADATA: Record<
     name: 'Atlas: Mapas del Olvido',
     genre: 'Fantasía / Misterio',
     desc: 'Cada noche, un reino desaparece de los mapas de la ciudad.',
-    art: '/landing/assets/mangai-art-02.svg',
-    coverArt: '/landing/assets/mangai-art-07.svg',
-    spreadArt: ['/landing/assets/mangai-art-14.svg', '/landing/assets/mangai-art-20.svg', '/landing/assets/mangai-art-13.svg', '/landing/assets/mangai-art-16.svg'],
+    art: '/landing/samples/atlas-sketchbook/1.webp',
+    coverArt: '/landing/assets/cover-atlas.webp',
+    wrapArt: '/landing/samples/atlas-sketchbook/8.webp',
+    spreadArt: [
+      '/landing/samples/atlas-sketchbook/1.webp',
+      '/landing/samples/atlas-sketchbook/2.webp',
+      '/landing/samples/atlas-sketchbook/5.webp',
+      '/landing/samples/atlas-sketchbook/6.webp',
+    ],
     prompt: 'Young arcane cartographer holding a glowing astral compass inside a midnight archive where ancient ink maps float in mid-air',
     heroName: 'Atlas Kurosawa',
     heroHandle: '@Atlas',
@@ -400,9 +410,15 @@ const DYNAMIC_LANDING_METADATA: Record<
     name: 'Nox / Signal',
     genre: 'Ciencia ficción',
     desc: 'Una señal imposible transforma una ciudad dormida.',
-    art: '/landing/assets/mangai-art-03.svg',
-    coverArt: '/landing/assets/mangai-art-08.svg',
-    spreadArt: ['/landing/assets/mangai-art-16.svg', '/landing/assets/mangai-art-15.svg', '/landing/assets/mangai-art-18.svg', '/landing/assets/mangai-art-19.svg'],
+    art: '/landing/samples/nox-signal-vol2/7.webp',
+    coverArt: '/landing/assets/cover-nox.webp',
+    wrapArt: '/landing/samples/nox-signal-vol2/8.webp',
+    spreadArt: [
+      '/landing/samples/nox-signal-vol2/1.webp',
+      '/landing/samples/nox-signal-vol2/2.webp',
+      '/landing/samples/nox-signal-vol2/5.webp',
+      '/landing/samples/nox-signal-vol2/6.webp',
+    ],
     prompt: 'Cyberpunk signal runner perched on a rain-soaked neon rooftop overlooking a sleeping megacity, violet holographic frequencies',
     heroName: 'Nox',
     heroHandle: '@NoxSignal',
@@ -413,9 +429,15 @@ const DYNAMIC_LANDING_METADATA: Record<
     name: 'Kuro: Peso del Silencio',
     genre: 'Drama / Acción',
     desc: 'Dos hermanos descubren el precio de guardar un secreto.',
-    art: '/landing/assets/mangai-art-04.svg',
-    coverArt: '/landing/assets/mangai-art-09.svg',
-    spreadArt: ['/landing/assets/mangai-art-18.svg', '/landing/assets/mangai-art-17.svg', '/landing/assets/mangai-art-21.svg', '/landing/assets/mangai-art-12.svg'],
+    art: '/landing/samples/kuro-vol1/3.webp',
+    coverArt: '/landing/assets/cover-kuro.webp',
+    wrapArt: '/landing/samples/kuro-vol1/8.webp',
+    spreadArt: [
+      '/landing/samples/kuro-vol1/1.webp',
+      '/landing/samples/kuro-vol1/2.webp',
+      '/landing/samples/kuro-vol1/5.webp',
+      '/landing/samples/kuro-vol1/6.webp',
+    ],
     prompt: 'Two estranged brothers facing each other across a rain-swept stone courtyard under a dim lantern, heavy monochrome brush shadows',
     heroName: 'Kuro',
     heroHandle: '@Kuro',
@@ -426,9 +448,15 @@ const DYNAMIC_LANDING_METADATA: Record<
     name: 'Crónicas del Eclipse',
     genre: 'Fantasía oscura',
     desc: 'Donde termina la noche, comienza una nueva guerra.',
-    art: '/landing/assets/mangai-art-05.svg',
-    coverArt: '/landing/assets/mangai-art-10.svg',
-    spreadArt: ['/landing/assets/mangai-art-19.svg', '/landing/assets/mangai-art-20.svg', '/landing/assets/mangai-art-14.svg', '/landing/assets/mangai-art-22.svg'],
+    art: '/landing/samples/eclipse-vol1/3.webp',
+    coverArt: '/landing/assets/cover-eclipse.webp',
+    wrapArt: '/landing/samples/eclipse-vol1/8.webp',
+    spreadArt: [
+      '/landing/samples/eclipse-vol1/1.webp',
+      '/landing/samples/eclipse-vol1/2.webp',
+      '/landing/samples/eclipse-vol1/5.webp',
+      '/landing/samples/eclipse-vol1/6.webp',
+    ],
     prompt: 'Lone armored sentinel standing before a fractured crimson solar eclipse tearing open an obsidian sky',
     heroName: 'Vespera',
     heroHandle: '@CentinelaEclipse',
@@ -439,9 +467,15 @@ const DYNAMIC_LANDING_METADATA: Record<
     name: 'Akai: Filo Carmesí',
     genre: 'Seinen / Acción Samurái',
     desc: 'Una espada forjada en laca carmesí despierta el linaje prohibido de Akai.',
-    art: '/landing/assets/mangai-art-06.svg',
-    coverArt: '/landing/assets/mangai-art-01.svg',
-    spreadArt: ['/landing/assets/mangai-art-01.svg', '/landing/assets/mangai-art-19.svg', '/landing/assets/mangai-art-12.svg', '/landing/assets/mangai-art-20.svg'],
+    art: '/landing/samples/akai-ronin-vol1/3.webp',
+    coverArt: '/landing/assets/cover-akai.webp',
+    wrapArt: '/landing/samples/akai-ronin-vol1/8.webp',
+    spreadArt: [
+      '/landing/samples/akai-ronin-vol1/1.webp',
+      '/landing/samples/akai-ronin-vol1/2.webp',
+      '/landing/samples/akai-ronin-vol1/5.webp',
+      '/landing/samples/akai-ronin-vol1/6.webp',
+    ],
     prompt: 'Lone samurai warrior unsheathing a crimson-lacquered katana amidst falling autumn leaves, stark black sumi ink brushwork',
     heroName: 'Akai',
     heroHandle: '@AkaiRonin',
@@ -452,9 +486,15 @@ const DYNAMIC_LANDING_METADATA: Record<
     name: 'Kaze: Órbita Cero',
     genre: 'Mecha / Sci-Fi',
     desc: 'En los astilleros orbitales, un chasis antiguo vuelve a encender su reactor.',
-    art: '/landing/assets/mangai-art-07.svg',
-    coverArt: '/landing/assets/mangai-art-02.svg',
-    spreadArt: ['/landing/assets/mangai-art-02.svg', '/landing/assets/mangai-art-16.svg', '/landing/assets/mangai-art-15.svg', '/landing/assets/mangai-art-13.svg'],
+    art: '/landing/samples/kaze-orbit-vol1/4.webp',
+    coverArt: '/landing/assets/cover-kaze.webp',
+    wrapArt: '/landing/samples/kaze-orbit-vol1/8.webp',
+    spreadArt: [
+      '/landing/samples/kaze-orbit-vol1/1.webp',
+      '/landing/samples/kaze-orbit-vol1/2.webp',
+      '/landing/samples/kaze-orbit-vol1/5.webp',
+      '/landing/samples/kaze-orbit-vol1/6.webp',
+    ],
     prompt: 'Sleek orbital mecha frame launching from a zero-gravity hangar bay with emerald thrusters igniting against Earth curvature',
     heroName: 'Kaze-01',
     heroHandle: '@PilotoKaze',
@@ -465,9 +505,15 @@ const DYNAMIC_LANDING_METADATA: Record<
     name: 'Yōkai: Archivo Nocturno',
     genre: 'Fantasía Sobrenatural',
     desc: 'Una librería de Kioto custodia los contratos de cien espíritus antiguos.',
-    art: '/landing/assets/mangai-art-08.svg',
-    coverArt: '/landing/assets/mangai-art-03.svg',
-    spreadArt: ['/landing/assets/mangai-art-03.svg', '/landing/assets/mangai-art-15.svg', '/landing/assets/mangai-art-19.svg', '/landing/assets/mangai-art-16.svg'],
+    art: '/landing/samples/yokai-archive-vol1/4.webp',
+    coverArt: '/landing/assets/cover-yokai.webp',
+    wrapArt: '/landing/samples/yokai-archive-vol1/8.webp',
+    spreadArt: [
+      '/landing/samples/yokai-archive-vol1/1.webp',
+      '/landing/samples/yokai-archive-vol1/2.webp',
+      '/landing/samples/yokai-archive-vol1/5.webp',
+      '/landing/samples/yokai-archive-vol1/6.webp',
+    ],
     prompt: 'Mystical lantern-lit Kyoto alley at midnight where paper talismans swirl around a young exorcist detective',
     heroName: 'Renji',
     heroHandle: '@RenjiYokai',
@@ -478,9 +524,15 @@ const DYNAMIC_LANDING_METADATA: Record<
     name: 'Sensei: Tinta Viva',
     genre: 'Slice of Life / Arte',
     desc: 'El viaje íntimo de una autora independiente hasta publicar su primer Tankōbon.',
-    art: '/landing/assets/mangai-art-09.svg',
-    coverArt: '/landing/assets/mangai-art-04.svg',
-    spreadArt: ['/landing/assets/mangai-art-04.svg', '/landing/assets/mangai-art-17.svg', '/landing/assets/mangai-art-12.svg', '/landing/assets/mangai-art-22.svg'],
+    art: '/landing/samples/sensei-ink-vol1/5.webp',
+    coverArt: '/landing/assets/cover-sensei.webp',
+    wrapArt: '/landing/samples/sensei-ink-vol1/8.webp',
+    spreadArt: [
+      '/landing/samples/sensei-ink-vol1/1.webp',
+      '/landing/samples/sensei-ink-vol1/2.webp',
+      '/landing/samples/sensei-ink-vol1/5.webp',
+      '/landing/samples/sensei-ink-vol1/6.webp',
+    ],
     prompt: 'Warm sunlit mangaka studio desk covered with Genko manuscript paper, G-pen nibs, ink bottles, and character sketches',
     heroName: 'Hana',
     heroHandle: '@HanaSensei',
@@ -509,7 +561,7 @@ function buildDynamicPreset(slug: string): VolumeSeedPreset | null {
     coverPrompt: meta.prompt,
     frontArt: meta.coverArt,
     backArt: meta.art,
-    wrapArt: meta.coverArt,
+    wrapArt: meta.wrapArt,
     characters: [
       {
         id: `${slug}-char-1`,

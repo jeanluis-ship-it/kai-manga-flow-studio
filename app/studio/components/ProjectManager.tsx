@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
   Check,
+  ExternalLink,
   Layers,
   Palette,
   Ruler,
@@ -18,6 +19,7 @@ import {
   getPrintPreset,
   type TrimFormatId,
 } from '@/lib/print/presets';
+import { CANVA_TEMPLATES } from '@/lib/print/canvaBridge';
 import type { BindingType, ColorMode, Project } from '../types';
 import './ProjectManager.css';
 
@@ -539,7 +541,18 @@ export const ProjectManager: React.FC<{
               CUBIERTA ENVOLVENTE: {fullWrapWidthIn.toFixed(3)}&quot; × {fullWrapHeightIn.toFixed(3)}
               &quot; ({fullWrapWidthMm.toFixed(1)} × {fullWrapHeightMm.toFixed(1)} mm)
             </span>
-            <span className="gf-pm-schematic-status">ESTADO: ESPECIFICACIÓN KDP VÁLIDA</span>
+            <div className="gf-pm-schematic-actions">
+              <a
+                href={CANVA_TEMPLATES.b4Manuscript.editUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gf-pm-canva-link"
+              >
+                <span>Abrir Maqueta Canva B4 (2150×3035)</span>
+                <ExternalLink size={11} strokeWidth={2} className="gf-icon-shrink" />
+              </a>
+              <span className="gf-pm-schematic-status">ESTADO: ESPECIFICACIÓN KDP VÁLIDA</span>
+            </div>
           </div>
         </div>
       </section>

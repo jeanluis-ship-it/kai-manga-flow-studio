@@ -61,7 +61,7 @@
 
 .gf-pm-title {
   margin: 0;
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 32px;
   font-weight: 700;
   line-height: 1.15;
@@ -83,9 +83,9 @@
   height: 36px;
   padding: 0 14px;
   border-radius: 6px;
-  border: 1px solid rgba(79, 70, 229, 0.35);
-  background: var(--gf-ai-soft, rgba(79, 70, 229, 0.1));
-  color: var(--genko-kai, var(--gf-ai-accent, #4f46e5));
+  border: 1px solid rgba(200, 35, 44, 0.34);
+  background: var(--gf-ai-soft, rgba(200, 35, 44, 0.09));
+  color: var(--gf-ai-accent, #c8232c);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -94,8 +94,8 @@
 }
 
 .gf-pm-kai-btn:hover {
-  background: var(--genko-kai, var(--gf-ai-accent, #4f46e5));
-  border-color: var(--genko-kai, var(--gf-ai-accent, #4f46e5));
+  background: var(--mangai-primary, #c8232c);
+  border-color: var(--mangai-primary, #c8232c);
   color: #ffffff;
 }
 
@@ -172,7 +172,7 @@
 }
 
 .gf-pm-input-display {
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -275,7 +275,7 @@
 }
 
 .gf-pm-trim-name {
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 13.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -393,7 +393,7 @@
 
 .gf-pm-spine-title {
   margin: 0;
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -540,6 +540,35 @@
   font-weight: 700;
 }
 
+.gf-pm-schematic-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gf-pm-canva-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--genko-border, var(--gf-border, #e2e0d8));
+  background: var(--genko-panel, var(--gf-surface, #ffffff));
+  color: var(--genko-ink, var(--gf-ink, #141316));
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.gf-pm-canva-link:hover {
+  border-color: var(--mangai-primary, #c8232c);
+  color: var(--mangai-primary, #c8232c);
+}
+
 .gf-pm-schematic-status {
   color: var(--genko-ink, var(--gf-ink, #1a1a1a));
 }
@@ -631,7 +660,7 @@
 
 .gf-pm-budget-title {
   margin: 3px 0 0;
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.015em;

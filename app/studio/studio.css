@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Shippori+Mincho:wght@600;700;800&display=swap');
 
 html,
 body {
@@ -25,14 +25,14 @@ body {
   --genko-ink: #111111;
   --genko-kai: #4F46E5;
 
-  /* Stitch DESIGN.md — Carmesí Sumi & Editorial Typography Tokens */
+  /* Editorial Tokyo — Shippori Mincho & Carmesí Sumi Unified Tokens */
   --mangai-surface: #fbf9f4;
-  --mangai-paper: #f7f5f0;
+  --mangai-paper: #faf8f4;
   --mangai-primary: #c8232c;
-  --mangai-primary-dark: #a30018;
-  --mangai-ink: #1a1a1a;
-  --mangai-hairline: rgba(26, 26, 26, 0.12);
-  --mangai-font-display: 'Epilogue', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mangai-primary-dark: #9e1620;
+  --mangai-ink: #141316;
+  --mangai-hairline: rgba(20, 19, 22, 0.12);
+  --mangai-font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
   --mangai-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --gf-workspace: var(--genko-desk);
@@ -49,16 +49,16 @@ body {
   --gf-ink-secondary: #52525b;
   --gf-muted: #52525b;
   --gf-ink-muted: #71717a;
-  --gf-ai-accent: var(--genko-kai);
-  --gf-ai-soft: rgba(79, 70, 229, 0.1);
-  --gf-seal: #e11d48;
+  --gf-ai-accent: #c8232c;
+  --gf-ai-soft: rgba(200, 35, 44, 0.09);
+  --gf-seal: #c8232c;
   --gf-spine-accent: #047857;
   --gf-badge-bg: #059669;
   --gf-badge-fg: #ffffff;
-  --gf-btn-solid-bg: #111111;
+  --gf-btn-solid-bg: #141316;
   --gf-btn-solid-fg: #ffffff;
-  --gf-btn-solid-hover: #27272a;
-  --gf-btn-filled-bg: #4f46e5;
+  --gf-btn-solid-hover: #c8232c;
+  --gf-btn-filled-bg: #c8232c;
   --gf-btn-filled-fg: #ffffff;
   --gf-input-bg: #faf9f6;
   --gf-card-shadow: 0 2px 10px rgba(17, 17, 17, 0.04);
@@ -102,8 +102,8 @@ body {
   --gf-ink-secondary: #a1a1aa;
   --gf-muted: #a1a1aa;
   --gf-ink-muted: #9ca3af;
-  --gf-ai-accent: var(--genko-kai);
-  --gf-ai-soft: rgba(129, 140, 248, 0.14);
+  --gf-ai-accent: #f43f5e;
+  --gf-ai-soft: rgba(244, 63, 94, 0.14);
   --gf-seal: #fb7185;
   --gf-spine-accent: #34d399;
   --gf-badge-bg: #10b981;
@@ -111,7 +111,7 @@ body {
   --gf-btn-solid-bg: #ffffff;
   --gf-btn-solid-fg: #111111;
   --gf-btn-solid-hover: #e4e4e7;
-  --gf-btn-filled-bg: #6366f1;
+  --gf-btn-filled-bg: #e11d48;
   --gf-btn-filled-fg: #ffffff;
   --gf-input-bg: #121316;
   --gf-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -373,7 +373,7 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 9999px;
-  background: #818cf8;
+  background: var(--mangai-primary, #c8232c);
   flex-shrink: 0;
   animation: pulse-slow 2s ease-in-out infinite;
 }
@@ -1488,8 +1488,8 @@ body {
 }
 
 .gf-char-lock-btn:hover:not(:disabled) {
-  background: #4f46e5;
-  border-color: #4f46e5;
+  background: var(--mangai-primary, #c8232c);
+  border-color: var(--mangai-primary, #c8232c);
 }
 
 .gf-char-lock-btn:disabled {
@@ -2146,7 +2146,7 @@ body {
 
 .gf-anchor-chip.is-editable {
   background: var(--gf-ai-soft);
-  border-color: rgba(79, 70, 229, 0.28);
+  border-color: rgba(200, 35, 44, 0.28);
   color: var(--gf-ai-accent);
 }
 
@@ -2269,7 +2269,7 @@ body {
 }
 
 .gf-koma-num-pill.is-selected {
-  background: #4f46e5;
+  background: var(--mangai-primary, #c8232c);
   color: #ffffff;
 }
 
@@ -2286,8 +2286,8 @@ body {
 }
 
 .gf-koma-state-badge.state-nemu {
-  background: rgba(79, 70, 229, 0.16);
-  color: #4338ca;
+  background: rgba(2, 132, 199, 0.14);
+  color: #0369a1;
 }
 
 .gf-koma-state-badge.state-pen_ire {
@@ -2327,7 +2327,7 @@ body {
   font-size: 9px;
   font-weight: 700;
   text-transform: uppercase;
-  color: #4f46e5;
+  color: var(--mangai-primary-dark, #9e1620);
   letter-spacing: 0.05em;
 }
 
@@ -2344,8 +2344,8 @@ body {
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 9999px;
-  background: rgba(79, 70, 229, 0.12);
-  color: #3730a3;
+  background: rgba(200, 35, 44, 0.1);
+  color: var(--mangai-primary-dark, #9e1620);
 }
 
 .gf-koma-brief {
@@ -2674,15 +2674,24 @@ body {
 }
 
 .gf-kai-avatar {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
-  background: var(--gf-ai-accent);
-  color: #ffffff;
+  background: var(--genko-surface, #faf8f4);
+  border: 1.5px solid var(--mangai-primary, #c8232c);
+  color: var(--mangai-primary, #c8232c);
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   flex-shrink: 0;
+}
+
+.gf-kai-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .gf-kai-title {
@@ -2729,7 +2738,7 @@ body {
 .gf-kai-handle-pill {
   padding: 3px 8px;
   border-radius: 9999px;
-  border: 1px solid rgba(79, 70, 229, 0.35);
+  border: 1px solid rgba(200, 35, 44, 0.34);
   background: var(--gf-ai-soft);
   color: var(--gf-ai-accent);
   font-family: 'JetBrains Mono', monospace;
@@ -3117,7 +3126,7 @@ body {
   pointer-events: auto;
   width: 100%;
   min-width: 90px;
-  border: 1.5px solid #4f46e5;
+  border: 1.5px solid var(--mangai-primary, #c8232c);
   border-radius: 6px;
   background: #ffffff;
   color: #111111;
@@ -3127,7 +3136,7 @@ body {
   padding: 4px;
   resize: none;
   outline: none;
-  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 4px 16px rgba(200, 35, 44, 0.22);
 }
 
 .gf-naiwaku-warn-pill {
@@ -4267,7 +4276,7 @@ body {
 
 .gf-plan-quota-pills span.is-priority {
   background: var(--gf-ai-soft);
-  border-color: rgba(79, 70, 229, 0.4);
+  border-color: rgba(200, 35, 44, 0.36);
   color: var(--gf-ai-accent);
 }
 
@@ -4348,7 +4357,7 @@ body {
 .gf-pricing-feedback {
   padding: 14px;
   border-radius: 12px;
-  border: 1px solid rgba(79, 70, 229, 0.35);
+  border: 1px solid rgba(200, 35, 44, 0.34);
   background: var(--gf-ai-soft);
   display: flex;
   flex-direction: column;
@@ -4572,7 +4581,24 @@ body {
   --gf-surface-hover: #22242c;
   --gf-seal: #e11d48;
   --gf-input-bg: #16171c;
-  --gf-ai-accent: #818cf8;
+  --gf-ai-accent: #f43f5e;
+}
+
+.gf-studio-root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.022;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.gf-studio-root[data-theme='dark']::before {
+  opacity: 0.014;
+  mix-blend-mode: screen;
 }
 
 .studio-nav-trigger {
@@ -4635,24 +4661,25 @@ body {
   height: 32px;
   padding: 0 13px;
   border-radius: 9999px;
-  border: 1px solid rgba(99, 102, 241, 0.35);
-  background: linear-gradient(90deg, rgba(139, 92, 246, 0.12), rgba(99, 102, 241, 0.14));
-  color: var(--genko-kai, #4f46e5);
+  border: 1px solid rgba(200, 35, 44, 0.34);
+  background: rgba(200, 35, 44, 0.08);
+  color: var(--mangai-primary, #c8232c);
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: border-color 0.15s ease, filter 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .gf-studio-root[data-theme='dark'] .gf-kai-trigger-btn {
-  color: #c7d2fe;
-  border-color: rgba(129, 140, 248, 0.36);
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(244, 63, 94, 0.36);
 }
 
 .gf-kai-trigger-btn:hover {
-  filter: brightness(1.08);
-  border-color: var(--genko-kai, #6366f1);
+  background: rgba(200, 35, 44, 0.14);
+  border-color: var(--mangai-primary, #c8232c);
 }
 
 .studio-continue {

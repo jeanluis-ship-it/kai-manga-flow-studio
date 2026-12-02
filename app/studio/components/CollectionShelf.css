@@ -22,7 +22,7 @@
   --cs-plank-edge: rgba(26, 26, 26, 0.16);
   --cs-ok: #047857;
   --cs-warn: #b45309;
-  --cs-indigo: #4f46e5;
+  --cs-indigo: #c8232c;
 
   width: 100%;
   max-width: 1380px;
@@ -51,7 +51,7 @@
   --cs-plank-edge: rgba(255, 255, 255, 0.12);
   --cs-ok: #34d399;
   --cs-warn: #fbbf24;
-  --cs-indigo: #818cf8;
+  --cs-indigo: #f43f5e;
 }
 
 /* Header */
@@ -364,13 +364,15 @@
 }
 
 .cs-spine-status.tone-indigo {
-  background: rgba(99, 102, 241, 0.12);
-  border-color: rgba(99, 102, 241, 0.3);
-  color: #4f46e5;
+  background: rgba(20, 19, 22, 0.08);
+  border-color: rgba(20, 19, 22, 0.24);
+  color: #27272a;
 }
 
 .gf-studio-root[data-theme='dark'] .cs-spine-status.tone-indigo {
-  color: #a5b4fc;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #d4d4d8;
 }
 
 .cs-spine-status.is-spacer {
@@ -443,9 +445,9 @@
 }
 
 .cs-spine-body.tone-indigo {
-  background: linear-gradient(180deg, #141428 0%, #24264f 52%, #0f1020 100%);
-  border-color: rgba(129, 140, 248, 0.35);
-  color: #e0e7ff;
+  background: linear-gradient(180deg, #18171b 0%, #27252b 52%, #111014 100%);
+  border-color: rgba(200, 35, 44, 0.38);
+  color: #faf8f4;
 }
 
 .cs-spine-vol {
@@ -459,19 +461,18 @@
 
 .cs-spine-title {
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  text-align: center;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
-  font-size: 10.5px;
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-height: 132px;
+  max-height: 138px;
 }
 
 .cs-spine-foot {

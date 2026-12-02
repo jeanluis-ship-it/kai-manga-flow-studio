@@ -34,7 +34,7 @@
 
 .gf-cd-title {
   margin: 0;
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 30px;
   font-weight: 700;
   line-height: 1.15;
@@ -332,7 +332,7 @@
 }
 
 .gf-cover-front-title {
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -502,7 +502,7 @@
 }
 
 .gf-cd-kpi-value {
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -564,7 +564,7 @@
 
 .gf-cd-inspector-title {
   margin: 0;
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -708,7 +708,7 @@
 }
 
 .gf-cover-preset-name {
-  font-family: var(--mangai-font-display, 'Epilogue', sans-serif);
+  font-family: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   font-size: 12px;
   font-weight: 700;
   color: var(--genko-ink, var(--gf-ink, #1a1a1a));
@@ -936,6 +936,33 @@
 }
 
 .gf-cd-export-cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.gf-cd-canva-btn {
+  width: 100%;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 8px;
+  border: 1px solid var(--genko-border, var(--gf-border, #e2e0d8));
+  background: var(--genko-panel, var(--gf-surface, #ffffff));
+  color: var(--genko-ink, var(--gf-ink, #141316));
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.gf-cd-canva-btn:hover:not(:disabled) {
+  border-color: var(--mangai-primary, #c8232c);
+  color: var(--mangai-primary, #c8232c);
+}
+
+.gf-cd-canva-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }

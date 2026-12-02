@@ -17,7 +17,7 @@
   --pe-primary-border: rgba(200, 35, 44, 0.36);
   --pe-guide: var(--genko-guide, var(--gf-guide, #00aeef));
   --pe-guide-soft: rgba(0, 174, 239, 0.1);
-  --pe-display: var(--mangai-font-display, 'Epilogue', 'Inter', sans-serif);
+  --pe-display: var(--mangai-font-display, 'Shippori Mincho', Georgia, serif);
   --pe-mono: var(--mangai-font-mono, 'JetBrains Mono', ui-monospace, monospace);
 
   width: 100%;
@@ -269,6 +269,35 @@
 
 .gf-studio-root[data-theme='dark'] .gf-editor-wrap .gf-guides-btn.is-active {
   color: #38bdf8;
+}
+
+.gf-editor-wrap .gf-canva-b4-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--pe-hairline-strong);
+  background: var(--pe-paper);
+  color: var(--pe-ink);
+  font-family: var(--pe-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.gf-editor-wrap .gf-canva-b4-btn:hover:not(:disabled) {
+  border-color: var(--mangai-primary, #c8232c);
+  color: var(--mangai-primary, #c8232c);
+}
+
+.gf-editor-wrap .gf-canva-b4-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* =========================================================

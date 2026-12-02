@@ -735,7 +735,13 @@ export const KaiCopilotDrawer: React.FC<KaiCopilotDrawerProps> = ({
       <div className="gf-kai-docked-head">
         <div className="gf-kai-title-row">
           <div className="gf-kai-avatar">
-            <Sparkles size={15} strokeWidth={2} className="gf-icon-shrink" />
+            <img
+              src="/landing/assets/kai-sensei-kawaii.webp"
+              alt="KAI Sensei"
+              width={34}
+              height={34}
+              className="gf-kai-avatar-img"
+            />
           </div>
           <div>
             <h2 className="gf-kai-title">KAI · {activeStepMeta.title}</h2>
